@@ -229,6 +229,20 @@ func writeRows(
 			if err != nil {
 				return err
 			}
+		} else if e, ok := enumTypes[mf.Type.Name()]; ok {
+			// Singular enum fields are environment variables, not nested messages.
+			description := toFieldDescription(mf.Name, mf.Documentation)
+			if description != "" {
+				description = strings.TrimSuffix(description, ".") + ". "
+			}
+			values := make([]string, 0, len(e.EnumConstants))
+			for _, value := range e.EnumConstants {
+				values = append(values, "`"+value.Name+"`")
+			}
+			description += "Accepted values: " + strings.Join(values, ", ") + "."
+			if _, err := w.WriteString(fmt.Sprintf("| %s | %s |\n", prefix+toEnvFormat(mf.Name), description)); err != nil {
+				return err
+			}
 		} else if _, ok := mf.Type.(pbparser.NamedDataType); ok {
 			err := writeRows(w, types[mf.Type.Name()], types, enumTypes, prefix+toEnvFormat(mf.Name)+"_")
 			if err != nil {
