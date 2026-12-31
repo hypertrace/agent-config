@@ -11,9 +11,13 @@ Agents can be configured using environment variables:
 | HT_REPORTING_ENDPOINT | Represents the endpoint for reporting the traces For ZIPKIN reporter type use http://api.traceable.ai:9411/api/v2/spans For OTLP reporter type use http://api.traceable.ai:4317 |
 | HT_REPORTING_SECURE | When `true`, connects to endpoints over TLS. |
 | HT_REPORTING_TOKEN | User specific token to access Traceable API |
+| HT_REPORTING_TRACE_REPORTER_TYPE | Reporter type for traces. Accepted values: `UNSPECIFIED`, `ZIPKIN`, `OTLP`, `LOGGING`, `NONE`, `OTLP_HTTP`. |
 | HT_REPORTING_CERT_FILE | Certificate file containing the CA to verify the server's certificate. This is for private certificates. If this is set then `secure` above should also be set to `true`. |
 | HT_REPORTING_METRIC_ENDPOINT | Represents the endpoint for reporting the metrics. For OTLP metric reporter type use http://api.traceable.ai:4317 |
+| HT_REPORTING_METRIC_REPORTER_TYPE | Reporter type for metrics. Accepted values: `METRIC_REPORTER_TYPE_UNSPECIFIED`, `METRIC_REPORTER_TYPE_OTLP`, `METRIC_REPORTER_TYPE_PROMETHEUS`, `METRIC_REPORTER_TYPE_LOGGING`, `METRIC_REPORTER_TYPE_NONE`. |
 | HT_REPORTING_ENABLE_GRPC_LOADBALANCING | When `true`, modifies grpc resolver to use dns instead of passthrough and configure round robin client side loadbalancing |
+| HT_REPORTING_COMPRESSION_TYPE | Compression type. Accepted values: `COMPRESSION_TYPE_UNSPECIFIED`, `COMPRESSION_TYPE_GZIP`. |
+| HT_REPORTING_SPAN_PROCESSOR_TYPE | Span Processor type. Accepted values: `SPAN_PROCESSOR_TYPE_UNSPECIFIED`, `SPAN_PROCESSOR_TYPE_BATCH`, `SPAN_PROCESSOR_TYPE_SIMPLE`. |
 | HT_DATA_CAPTURE_HTTP_HEADERS_REQUEST | When `false` it disables the capture for the request in a client/request operation |
 | HT_DATA_CAPTURE_HTTP_HEADERS_RESPONSE | When `false` it disables the capture for the response in a client/request operation |
 | HT_DATA_CAPTURE_HTTP_BODY_REQUEST | When `false` it disables the capture for the request in a client/request operation |
@@ -31,4 +35,5 @@ Agents can be configured using environment variables:
 | HT_TELEMETRY_STARTUP_SPAN_ENABLED | When `true`, an internal span is created and exported when the agent is initialized and started. It's useful to denote when the application the agent is in started. |
 | HT_TELEMETRY_METRICS_ENABLED | Whether to capture metrics or not. The metrics will be otel go metrics. See https://github.com/open-telemetry/opentelemetry-go/tree/main/metric |
 | HT_TELEMETRY_LOGS_ENABLED | When true, logs from the agent will be exported to Traceable Platform Agent via Opentelemetry Logs pipeline. Reporting config is shared with the Traces pipeline. |
+| HT_TELEMETRY_LOGS_LEVEL | The level of logs to export, anything below that level will not be exported, it'll only be available in the local log file. Accepted values: `LOG_LEVEL_UNSPECIFIED`, `LOG_LEVEL_TRACE`, `LOG_LEVEL_DEBUG`, `LOG_LEVEL_INFO`, `LOG_LEVEL_WARN`, `LOG_LEVEL_ERROR`. |
 | HT_GOAGENT_USE_CUSTOM_BSP | Use the custom batch_span_processor adapted from the one in opentelemetry go and supports some additional metrics |
